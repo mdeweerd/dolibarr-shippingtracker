@@ -178,7 +178,7 @@ print '<div class="underbanner clearboth"></div>';
 print '<div class="fichecenter">';
 
 // Check expedition module
-$expedition_enabled = isModEnabled('expedition');
+$expedition_enabled = isModEnabled('shipping');
 print '<table class="noborder" width="100%">';
 print '<tr class="liste_titre">';
 print '<td>'.$langs->trans("Module").'</td>';

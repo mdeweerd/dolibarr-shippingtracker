@@ -223,11 +223,11 @@ class ActionsShippingTracker extends CommonHookActions
 		$confirmClearMsg = html_entity_decode($langs->trans('ConfirmClearTrackingInfo'), ENT_QUOTES, 'UTF-8');
 		print '<script type="text/javascript">';
 		print 'function startEditTracking() {';
-		print '    document.location.href = "'.dol_escape_js($_SERVER['PHP_SELF']).'?id='.$object->id.'&action=edit_tracking&token='.newToken().'";';
+		print '    document.location.href = "'.dol_escape_js($_SERVER['PHP_SELF'], 2).'?id='.$object->id.'&action=edit_tracking&token='.newToken().'";';
 		print '}';
 		print 'function confirmCancel() {';
 		print '    if (confirm("'.addslashes($confirmCancelMsg).'")) {';
-		print '        document.location.href = "'.dol_escape_js($_SERVER['PHP_SELF']).'?id='.$object->id.'&token='.newToken().'";';
+		print '        document.location.href = "'.dol_escape_js($_SERVER['PHP_SELF'], 2).'?id='.$object->id.'&token='.newToken().'";';
 		print '        return true;';
 		print '    }';
 		print '    return false;';
