@@ -72,12 +72,20 @@ jobs:
             echo "No PHPStan baseline yet: generating it."
             php phpstan.phar analyse -c phpstan.neon.dist --no-progress --memory-limit=2G --generate-baseline 2>&1 | tee /tmp/phpstan.log
           else
-            php phpstan.phar analyse -c phpstan.neon.dist --no-progress --memory-limit=2G 2>&1 | tee /tmp/phpstan.log
+            php phpstan.phar analyse -c phpstan.neon.dist --no-progress --memory-limit=2G --error-format=github 2>&1 | tee /tmp/phpstan.log
           fi
       - name: Surface the PHPStan failure as annotations
+        # Fallback only: --error-format=github already emits native
+        # inline annotations with file and line, so emit the log tail
+        # only when the log carries no "::error" line (a crash or a
+        # baseline bootstrap failure), to avoid duplicating them.
         if: failure()
         run: |
           set -uo pipefail
+          if grep -q '::error' /tmp/phpstan.log 2>/dev/null; then
+            echo "Native GitHub annotations present: nothing to add."
+            exit 0
+          fi
           if [ ! -s /tmp/phpstan.log ]; then
             echo "::error::PHPStan produced no readable output; see the raw log of the run"
             exit 0
